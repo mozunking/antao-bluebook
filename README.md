@@ -29,6 +29,15 @@
   <a href="#english">English</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/mozunking/antao-bluebook/releases/download/v4.3/antao-bluebook-skill-v4.3-desensitized.zip">
+    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v4.3%20%E6%8A%80%E8%83%BD%E5%8C%85-0284c7?style=for-the-badge" alt="下载 v4.3 技能包">
+  </a>
+  <a href="https://github.com/mozunking/antao-bluebook/releases/download/v4.3/antao-bluebook-g7-final-14books.zip">
+    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-14%20%E6%9C%AC%E7%BB%88%E7%89%88%E6%A0%B7%E5%86%8C-111827?style=for-the-badge" alt="下载 14 本终版样册">
+  </a>
+</p>
+
 ---
 
 ## 这是什么
