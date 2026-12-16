@@ -38,11 +38,13 @@
   </a>
 </p>
 
+<p align="center"><sub>校验：<a href="https://github.com/mozunking/antao-bluebook/releases/download/v4.3/SHA256SUMS">SHA256SUMS</a></sub></p>
+
 ---
 
 ## 这是什么
 
-安韬蓝宝书是一套给 AI agent 用的**复习组织册生产技能**：输入年级、教材版本和科目，它把教材目录整理成两本可打印的 A4 册子。
+安韬蓝宝书是一套给 AI agent 用的**复习组织册生产技能**：输入学段/年级、教材版本和科目（任何有目录的教材），它把目录整理成两本可打印的 A4 册子。
 
 | 册 | 回答的问题 | 一页里有什么 |
 |---|---|---|
@@ -51,8 +53,8 @@
 
 它不是题库，也不承诺分数。它负责**不漏、能查、能回炉**：把「该会的」整理成能自查的卡，把「常考的」整理成能照抄的模板。
 
-- **适用学段**：小学高年级到初中；用于单元复习、期中期末、假期预习、亲子辅导。
-- **学科口径**：语文、数学、英语、历史、地理、生物、道德与法治。
+- **适用范围**：任何一本有目录的教材——小学、初中、高中、大学、职业培训、语言学习都可；用于单元复习、期中期末、假期预习、亲子/自学辅导。
+- **已验证学科**：语文、数学、英语、历史、地理、生物、道德与法治；其他学科按 `SKILL.md` 的通用流程适配。
 - **已实做验证**：七上 7 科 14 本、384 页；每本为独立 PDF，全部偶数页。
 - **打印默认**：A4、100%、双面长边翻页；每册偶数页。
 
@@ -211,11 +213,11 @@ lp -o media=A4 -o sides=two-sided-long-edge "samples/g7-final-20261216/七上数
 
 ## English
 
-**Antao Blue Book** is an AI-agent skill that turns a Chinese K-12 textbook outline into printable A4 review workbooks. Each subject gets two books: a **System Knowledge Book** (concept cards, diagrams, worked examples, variants, common mistakes, self-tests) and a **Method Book** (question-type essence, real exam examples, step-by-step solutions, mnemonics, error analysis, drills).
+**Antao Blue Book** is an AI-agent skill that turns any textbook outline (any subject or level, not only K-12) into printable A4 review workbooks. Each subject gets two books: a **System Knowledge Book** (concept cards, diagrams, worked examples, variants, common mistakes, self-tests) and a **Method Book** (question-type essence, real exam examples, step-by-step solutions, mnemonics, error analysis, drills).
 
 The repository includes the full skill instructions, reference standards, Python builders, validation scripts, six quick sample PDFs, the complete 14-book final set (384 pages), and a three-page visual introduction.
 
-Search keywords: AI study guide, printable review book, study notes generator, knowledge cards, question-type method book, Chinese K-12, exam preparation, AI agent skill, educational PDF.
+Search keywords: AI study guide, printable review book, study notes generator, knowledge cards, question-type method book, any textbook, Chinese K-12, higher education, self-study, vocational training, exam preparation, AI agent skill, educational PDF.
 
 中文检索词：安韬蓝宝书、复习组织册、系统知识册、题型方法册、知识卡、可打印学习资料、AI 技能。
 

@@ -29,6 +29,9 @@ Notable changes to the Antao Bluebook skill package. Dates are in 2026.
 - CI actions upgraded to `actions/checkout@v7` and
   `actions/setup-python@v7` (Node 24); the previous v4/v5 runs emitted Node 20
   deprecation notices.
+- Scope clarified: the skill applies to any textbook with a table of contents
+  (primary through university, vocational and language learning), not only
+  K-12. The validated sample set remains seven Grade-7 subjects.
 
 ## v4.2 — 2026-12-16
 
