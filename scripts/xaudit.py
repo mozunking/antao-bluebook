@@ -106,8 +106,10 @@ def audit(path):
             if hits:
                 issues.append(('串科', f'{w} -> p{hits}'))
 
-    # 空页
-    thin = [(i + 1, len(t.strip())) for i, t in enumerate(texts) if len(t.strip()) < 40]
+    # 空页（封面只放书名＋年月，不算空页）
+    thin = [(i + 1, len(t.strip())) for i, t in enumerate(texts)
+            if len(t.strip()) < 40
+            and not (i == 0 and '2026 年' in t and ('系统知识册' in t or '题型方法册' in t))]
     if thin:
         issues.append(('文字过少', str(thin)))
 

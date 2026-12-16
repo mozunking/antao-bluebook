@@ -12,13 +12,16 @@
   <img src="https://img.shields.io/badge/version-v4.3-0284c7?style=flat-square" alt="version v4.3">
   <img src="https://img.shields.io/badge/output-A4%20PDF-38bdf8?style=flat-square" alt="A4 PDF">
   <img src="https://img.shields.io/badge/subjects-7-0ea5e9?style=flat-square" alt="7 subjects">
-  <img src="https://img.shields.io/badge/verified-14%20books%20%7C%20372%20pages-111827?style=flat-square" alt="verified 14 books and 372 pages">
+  <img src="https://img.shields.io/badge/verified-14%20books%20%7C%20384%20pages-111827?style=flat-square" alt="verified 14 books and 384 pages">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/license-custom%20non--commercial-64748b?style=flat-square" alt="custom non-commercial license">
+  <img src="https://github.com/mozunking/antao-bluebook/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI">
 </p>
 
 <p align="center">
   <a href="安韬蓝宝书-v4.3-三页介绍.pdf">三页介绍 PDF</a> ·
+  <a href="samples/g7-final-20261216/">14 本终版样册</a> ·
+  <a href="https://github.com/mozunking/antao-bluebook/releases">Releases</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#质量闸门">质量闸门</a> ·
   <a href="#仓库结构">仓库结构</a> ·
@@ -41,7 +44,7 @@
 
 - **适用学段**：小学高年级到初中；用于单元复习、期中期末、假期预习、亲子辅导。
 - **学科口径**：语文、数学、英语、历史、地理、生物、道德与法治。
-- **已实做验证**：七上 7 科 14 本、372 页；每本为独立 PDF，全部偶数页。
+- **已实做验证**：七上 7 科 14 本、384 页；每本为独立 PDF，全部偶数页。
 - **打印默认**：A4、100%、双面长边翻页；每册偶数页。
 
 ## 核心特性
@@ -52,7 +55,7 @@
 - **不是模板灌装**：一页一页设计、一张图一张图绘制；页卡、渲染图与 `pageplan_check` 是可查证据。
 - **学科特异性**：英语 70 篇短文（每篇约 100—130 词，覆盖 1600 核心词，可 3 篇/页）；语文 24 课 × 7 卡、8 类题型；数学覆盖到内核层与固定步骤；史地生道有独立骨架。
 - **工程化交付**：Python 构建器、构建期表格列数断言、五道版面闸门、偶数页双面检查，结果可以重放。
-- **真实页验证**：14 本终版经 `xaudit` 14/14 本 0 问题、`overlap` 0 压字、`duplex_check` 14/14 偶数页、构建期表格校验通过。
+- **真实页验证**：14 本 384 页终版经 `xaudit` 14/14 本 0 问题、`overlap` 0 压字、`duplex_check` 14/14 偶数页、构建期表格校验通过。
 
 ## v4.3 更新
 
@@ -70,6 +73,7 @@
 | 文件 | 说明 |
 |---|---|
 | [安韬蓝宝书-v4.3-三页介绍.pdf](<安韬蓝宝书-v4.3-三页介绍.pdf>) | 3 页 A4 图文：是什么、一页拆开、怎么用 |
+| [七上 14 本终版样册（384 页）](samples/g7-final-20261216/) | 7 科 × 2 册；含打印清单、页数与验证说明 |
 | [七上数学北京版-全覆盖题型库](<examples/七上数学北京版全覆盖题型库（安韬蓝宝书）.pdf>) | 题型方法册样例 |
 | [七上道法统编版-全覆盖知识册](<examples/七上道法统编版全覆盖知识册（安韬蓝宝书）.pdf>) | 系统知识册样例 |
 | [三上数学北师大版-全覆盖知识册](<examples/三上数学北师大版全覆盖知识册（安韬蓝宝书）.pdf>) | 小学数学样例 |
@@ -123,8 +127,10 @@ antao-bluebook/
 ├── references/                     学科、版式、验收与踩坑清单
 ├── scripts/                        构建器、五道闸门、表格断言、工具页
 ├── data/                           样例数据模块与空模板
-├── examples/                       6 本样例 PDF
-├── docs/                           README 用预览图
+├── examples/                       6 本轻量样例 PDF
+├── samples/                        14 本七上终版样册（384 页）
+├── docs/                           README 用预览图与 social preview
+├── .github/workflows/ci.yml        CI：编译、表格自测、PDF 冒烟、偶数页检查
 ├── install.sh                      一键装环境
 ├── 出书.sh                         按数据模块生成 PDF
 ├── 版权与授权声明.md               使用范围
@@ -165,13 +171,15 @@ python3 scripts/duplex_check.py <pdf>
 
 任何一项不达标，回去改数据或重排，不要调低阈值。
 
+每次 push / PR 自动运行 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)：编译检查、表格断言自测、工具页 PDF 冒烟，以及 14 本终版样册的偶数页、品牌/串科与压字检查。
+
 ## 打印
 
 **A4 · 100% · 双面长边翻页**。每册页数必须为偶数；样例与正式册都一样。
 
 ```bash
-python3 scripts/rasterize_300dpi.py 安韬蓝宝书-七上数学-知识册.pdf
-lp -o media=A4 -o sides=two-sided-long-edge 安韬蓝宝书-七上数学-知识册-打印版.pdf
+python3 scripts/rasterize_300dpi.py "samples/g7-final-20261216/七上数学北京版-系统知识册（安韬蓝宝书）.pdf"
+lp -o media=A4 -o sides=two-sided-long-edge "samples/g7-final-20261216/七上数学北京版-系统知识册（安韬蓝宝书）-打印版.pdf"
 ```
 
 先栅格化的原因见 [`references/踩坑清单.md`](references/踩坑清单.md) 第 1 条：某些打印机会把未栅格化 PDF 里的英文和数字整片丢掉。
@@ -188,15 +196,15 @@ lp -o media=A4 -o sides=two-sided-long-edge 安韬蓝宝书-七上数学-知识�
 ## 已知边界
 
 - 14 本验证基于七上 7 科、2024 秋教材版本；其他学段、年级和地区的教材需要按 `SKILL.md` 重新核对目录。
-- 英语听力题在缺少公开音频/原文时只保留听前预测示例，不冒充真题原文。
-- 历史/道法方法册有部分沿用 2024 版题型库，版式尚未与语数外完全统一；交付说明会明确标注。
+- 英语 T01 使用 2024—2025 海淀期末听力原文与题干，不是原考录音；其他没有公开音频/原文的听力题仍只保留听前预测示例，不冒充真题原文。
+- 历史/道法方法册已按新模板重排；其中的分层练仍为 2024 题库巩固。未出 300dpi 栅格打印版，当前样册为 A4 矢量 PDF。
 - 本仓库提供学习方法和排版工具，不保证任何分数提升。
 
 ## English
 
 **Antao Blue Book** is an AI-agent skill that turns a Chinese K-12 textbook outline into printable A4 review workbooks. Each subject gets two books: a **System Knowledge Book** (concept cards, diagrams, worked examples, variants, common mistakes, self-tests) and a **Method Book** (question-type essence, real exam examples, step-by-step solutions, mnemonics, error analysis, drills).
 
-The repository includes the full skill instructions, reference standards, Python builders, validation scripts, six sample PDFs, and a three-page visual introduction.
+The repository includes the full skill instructions, reference standards, Python builders, validation scripts, six quick sample PDFs, the complete 14-book final set (384 pages), and a three-page visual introduction.
 
 Search keywords: AI study guide, printable review book, study notes generator, knowledge cards, question-type method book, Chinese K-12, exam preparation, AI agent skill, educational PDF.
 

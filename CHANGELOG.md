@@ -22,6 +22,10 @@ Notable changes to the Antao Bluebook skill package. Dates are in 2026.
 - **Builder fixes**: light-blue palette, system font stack (no OTF
   `@font-face`), legacy sample `tocpage` fallback.
 - Added the 3-page A4 illustrated introduction PDF.
+- Repository release: added the full 14-book final sample set (384 pages,
+  including the reworked history/ethics method books), GitHub Actions CI, and
+  a 1280×640 social preview image. The initial v4.3 verification snapshot was
+  372 pages; the current final samples are 384 pages.
 
 ## v4.2 — 2026-12-16
 
