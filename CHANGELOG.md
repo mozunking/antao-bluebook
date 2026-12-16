@@ -26,6 +26,9 @@ Notable changes to the Antao Bluebook skill package. Dates are in 2026.
   including the reworked history/ethics method books), GitHub Actions CI, and
   a 1280×640 social preview image. The initial v4.3 verification snapshot was
   372 pages; the current final samples are 384 pages.
+- CI actions upgraded to `actions/checkout@v7` and
+  `actions/setup-python@v7` (Node 24); the previous v4/v5 runs emitted Node 20
+  deprecation notices.
 
 ## v4.2 — 2026-12-16
 
